@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Voting System - Backend Setup</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f7f6;
+        }
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 35px;
+        }
+        ol {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 15px;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        code {
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            color: #e83e8c;
+            border: 1px solid #e9ecef;
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-top: 8px;
+        }
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+            border: none;
+        }
+        .alert {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 20px;
+            border-left: 5px solid #ffc107;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+        .alert h3 {
+            margin-top: 0;
+            color: #856404;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: #fff !important;
+            text-decoration: none !important;
+            padding: 12px 24px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        .emoji {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><span class="emoji">🗳️</span> Backend Setup Guide</h1>
+        <p>Welcome to the backend setup guide for the <strong>Online Voting System</strong>. Follow these instructions to spin up the required services on your local machine using Docker.</p>
+        
+        <h2><span class="emoji">🚀</span> Getting Started</h2>
+        <ol>
+            <li><strong>Install Docker:</strong> Ensure you have <a href="https://docs.docker.com/get-docker/" target="_blank">Docker</a> installed on your system.</li>
+            <li><strong>Verify Installation:</strong> Open your terminal or command prompt and execute the following command to confirm Docker is installed correctly:
+                <pre><code>docker --version</code></pre>
+            </li>
+            <li><strong>Access the Repository:</strong> Go to the official repository: <a href="https://github.com/sayankarmakar22/Online-Voting-System" target="_blank">Online-Voting-System</a>.</li>
+            <li><strong>Download Configuration:</strong> Download the <code>docker-compose.yml</code> file from the repository.</li>
+            <li><strong>Open Terminal in Directory:</strong> Navigate to the folder where you saved the <code>docker-compose.yml</code> file, right-click, and select <strong>Open in Terminal</strong>.</li>
+            <li><strong>Start the Services:</strong> Execute the following command to build and start the containers:
+                <pre><code>docker compose up</code></pre>
+                <em>(Note: Don’t be confused by the terminal logs that appear; this is just the backend initializing.)</em>
+            </li>
+            <li><strong>Stop the Services:</strong> After completing your testing or integration, make sure to safely spin down the containers by executing:
+                <pre><code>docker compose down</code></pre>
+            </li>
+        </ol>
+
+        <h2><span class="emoji">📚</span> API Documentation</h2>
+        <p>For full details on the available endpoints, request payloads, and responses, please visit our official documentation website:</p>
+        <a href="https://sayankarmakar22.github.io/Documentation-Online-Voting-System/" class="btn" target="_blank">View API Documentation</a>
+
+        <div class="alert">
+            <h3><span class="emoji">⚠️</span> Attention to Detail</h3>
+            <p>When integrating with the system, please follow this strict execution order for your API requests to avoid relational errors:</p>
+            <ol>
+                <li>Initialize the <strong>Constituency APIs</strong>.</li>
+                <li>Initialize the <strong>Election APIs</strong>.</li>
+                <li>Initialize the <strong>Party APIs</strong>.</li>
+            </ol>
+            <p>Once these core entities are set up, you are ready to request the remaining APIs!</p>
+        </div>
+
+        <div class="footer">
+            <p>Built by <strong>Sayan Karmakar</strong></p>
+        </div>
+    </div>
+</body>
+</html>
